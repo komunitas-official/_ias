@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marga IAS - Secure Portal</title>
+    <style>
+        /* --- FITUR ANIMASI LATAR BELAKANG --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #001d3d 0%, #000814 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Animasi Bintang Bergerak */
+        .background-animation {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            animation: moveBackground 80s linear infinite;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        @keyframes moveBackground {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-50%, -50%); }
+        }
+
+        /* Container Utama */
+        .container {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 180, 216, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.5s ease;
+        }
+
+        h1, h2 { margin-bottom: 10px; color: #caf0f8; }
+        p { font-size: 14px; color: #90e0ef; }
+
+        /* Input Styling */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #0077b6;
+            background: rgba(0, 8, 20, 0.6);
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        /* --- FITUR ANIMASI TOMBOL --- */
+        .btn-animate {
+            background: linear-gradient(45deg, #00b4d8, #0077b6);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-animate:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 180, 216, 0.4);
+        }
+
+        /* Halaman Intro (Hidden) */
+        .hidden { display: none; }
+
+        .profile-box {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .profile-box strong { color: #00f5d4; }
+
+        /* WhatsApp Section */
+        .wa-section { margin-top: 20px; }
+        .btn-wa {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            width: 40%;
+        }
+        .wa-reg { background: #25D366; }
+        .wa-biz { background: #128C7E; }
+        .wa-group { background: #ff4d00; width: 90%; margin-top: 10px; }
+
+        /* Keamanan Label */
+        .security-badge {
+            font-size: 9px;
+            margin-top: 20px;
+            color: #00f5d4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="background-animation"></div>
+
+    <div id="login-page" class="container">
+        <h2>LOGIN ACCESS</h2>
+        <p>Institute Of Astronomy Studies</p>
+        <input type="text" id="user" placeholder="Username (Bebas)">
+        <input type="password" id="pass" placeholder="Password (Bebas)">
+        <button class="btn-animate" onclick="validateLogin()">Masuk Sistem</button>
+        <div class="security-badge">AI Security System: Active</div>
+    </div>
+
+    <div id="intro-page" class="container hidden">
+        <h1>Marga IAS</h1>
+        <p>Institute Of Astronomy Studies</p>
+        
+        <div class="profile-box">
+            <strong>Nama Lengkap:</strong> [Isi Nama Anda]<br>
+            <strong>Umur:</strong> [Umur]<br>
+            <strong>Tanggal Lahir:</strong> [Tanggal Lahir]<br>
+            <strong>Jenis Kelamin:</strong> Laki-laki / Perempuan<br>
+            <strong>TikTok:</strong> @username_kamu<br>
+            <strong>Asal:</strong> [Kota Asal]<br>
+            <strong>Alasan Bergabung:</strong> Menjelajahi ilmu astronomi bersama Marga IAS.
+        </div>
+
+        <div class="wa-section">
+            <a href="https://wa.me/" class="btn-wa wa-reg">WA Biasa</a>
+            <a href="https://wa.me/" class="btn-wa wa-biz">WA Business</a>
+            <a href="https://chat.whatsapp.com/EONXOShqFY17bgLvgfs0Lr?mode=gi_t" class="btn-wa wa-group">Gabung Grup Otomatis</a>
+        </div>
+        
+        <div class="security-badge">Data Enkripsi AI Canggih Terpasang</div>
+    </div>
+
+    <script>
+        /* --- FITUR KEAMANAN SANGAT KETAT --- */
+        // Mematikan F12, Ctrl+Shift+I, Ctrl+U (View Source)
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123) return false; // F12
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false;
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) return false;
+            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false;
+        };
+
+        function validateLogin() {
+            const user = document.getElementById('user').value;
+            const pass = document.getElementById('pass').value;
+
+            // Fitur Username & Password Bebas (Asal tidak kosong)
+            if (user !== "" && pass !== "") {
+                // Simulasi Loading Keamanan AI
+                let btn = document.querySelector('.btn-animate');
+                btn.innerHTML = "Verifikasi AI...";
+                
+                setTimeout(() => {
+                    document.getElementById('login-page').classList.add('hidden');
+                    document.getElementById('intro-page').classList.remove('hidden');
+                }, 1500);
+            } else {
+                alert("Akses Ditolak! Harap masukkan Username dan Password.");
+            }
+        }
+    </script>
+</body>
+</html>
